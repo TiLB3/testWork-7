@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1230px;
+  margin: 80px auto 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.ingredients-wrapper {
+  flex-basis: 50%;
+  display: grid;
+  row-gap: 20px;
+  border: 1px solid #a9a3a3;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.25),
+    0 6px 6px rgba(0, 0, 0, 0.20);
+  padding: 25px 25px 25px 0;
+  border-radius: 10px;
+}
+
+.ingridient-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.ingredient-name {
+  color: green;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.ingredient-quantity {
+  color: blue;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.btn-delete {
+  background: transparent;
+  border: 2px solid red;
+  color: red;
+  font-size: 20px;
+  padding: 10px 25px;
+  border-radius: 10px;
+}
+
+.btn-delete:hover {
+  background: red;
+  color: white;
+  transition: 0.3s;
+}
+
+.burger-wrapper {
+  flex-basis: 50%;
+  border: 1px solid #a9a3a3;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25), 0 6px 6px rgba(0, 0, 0, 0.20);
+  padding: 25px 25px 25px 0;
+  padding-block: 32px;
+  border-radius: 10px;
+}
+
+.total-price {
+  text-align: center;
+}
+
+.product-block {
+  display: flex;
+  align-items: center;
+  padding: 30px 15px;
+  border: 2px solid #a9a3a3;
+  border-radius: 25px;
+  max-width: 300px;
+}
+
+.product-block:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25), 0 6px 6px rgba(0, 0, 0, 0.20);
+  transition: 0.3s;
+}
+
+.product-block-title {
+  margin: 0 0 15px 0;
+  font-size: 25px;
+}
+
+.product-block-description {
+  margin: 0;
+  font-size: 20px;
+}
+
+
+.product-block img {
+  width: 100px;
+  height: 100px;
+}
