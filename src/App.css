@@ -45,7 +45,7 @@
   padding: 15px;
   border: 1px solid #a9a3a3;
   border-radius: 10px;
-
+  margin-bottom: 15px;
 }
 
 .order-name {
@@ -83,6 +83,9 @@
 
 .total-price {
   text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  justify-content: center;
 }
 
 .product-block {
@@ -117,3 +120,4 @@
   height: 100px;
   user-select: none;
 }
+

@@ -4,4 +4,4 @@ import drinks from '../src/assets/drinks.png';
 export const IMGOFPRODUCT: { food: string, drinks: string } = {
   food: food,
   drinks: drinks
-}
+};
