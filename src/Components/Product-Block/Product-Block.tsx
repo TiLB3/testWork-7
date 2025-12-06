@@ -4,7 +4,7 @@ interface Props {
   image?: string;
   title: string;
   price: number;
-  addProduct?: MouseEventHandler;
+  addProduct: MouseEventHandler;
 }
 
 const ProductBlock: React.FC<Props> = ({image, title, price, addProduct}) => {

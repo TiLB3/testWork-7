@@ -3,6 +3,7 @@ import {IMGOFPRODUCT} from "./GlobalConstants.ts";
 import ProductBlock from "./Components/Product-Block/Product-Block.tsx";
 import {useState} from "react";
 import type {IProducts} from "./types";
+import OrderBlock from "./Components/Order-block/Order-block.tsx";
 
 function App() {
   const [products, setProducts] = useState<IProducts[]>([
@@ -16,11 +17,54 @@ function App() {
 
   const [orderList, setOrderList] = useState<IProducts[]>([]);
 
+  const calcIngredient = (operation: string, nameOfProduct: string) => {
+    const indexOfProducts = products.findIndex(({title}) => title === nameOfProduct);
+
+    const newProducts = [...products];
+    const newProduct = {...newProducts[indexOfProducts]};
+
+    if (operation === '-') {
+      newProduct.count = 0;
+    } else if (operation === '+') {
+      newProduct.count++;
+    } else {
+      console.log('not found this operations');
+      return;
+    }
+
+    newProducts[indexOfProducts] = newProduct;
+    const newListOfProducts: IProducts[] = [];
+
+    newProducts.forEach((item) => {
+      const order = {
+        title: item.title,
+        count: item.count,
+        price: item.price
+      };
+
+      if (order.count > 0) {
+        newListOfProducts.push(order);
+      }
+    });
+
+    setProducts(newProducts);
+    // getTotalPrice(newProducts);
+    setOrderList(newListOfProducts);
+  };
+
   return (
     <div className={"container"}>
       <div className={"order-blocks"}>
         <h2 className={"main-title"}>Order Details</h2>
-
+        {orderList.map((item, index) => (
+          <OrderBlock
+            key={Date.now() * index}
+            count={item.count}
+            title={item.title}
+            price={item.price}
+            deleteProduct={() => calcIngredient('-', item.title)}
+          />
+        ))}
       </div>
 
       <div className={"product-blocks"}>
@@ -30,6 +74,7 @@ function App() {
             image={product.image}
             title={product.title}
             price={product.price}
+            addProduct={() => calcIngredient('+', product.title)}
           />
         ))}
       </div>

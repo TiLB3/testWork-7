@@ -81,7 +81,6 @@
   transition: 0.3s;
 }
 
-
 .total-price {
   text-align: center;
 }
@@ -104,15 +103,17 @@
 .product-block-title {
   margin: 0 0 15px 0;
   font-size: 25px;
+  user-select: none;
 }
 
 .product-block-description {
   margin: 0;
   font-size: 20px;
+  user-select: none;
 }
-
 
 .product-block img {
   width: 100px;
   height: 100px;
+  user-select: none;
 }
