@@ -1,7 +1,7 @@
 import type {MouseEventHandler} from "react";
 
 interface Props {
-  image: string;
+  image?: string;
   title: string;
   price: number;
   addProduct?: MouseEventHandler;
